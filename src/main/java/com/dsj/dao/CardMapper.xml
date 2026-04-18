@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dsj.dao.CardMapper">
+
+    <resultMap id="BaseResultMap" type="com.dsj.model.po.Card">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="gender" property="gender"/>
+        <result column="company" property="company"/>
+        <result column="position" property="position"/>
+        <result column="email" property="email"/>
+        <result column="phone" property="phone"/>
+        <result column="address" property="address"/>
+        <result column="remark" property="remark"/>
+        <result column="user_id" property="userId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.dsj.model.po.Card" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tb_card (name, gender, company, position, email, phone, address, remark, user_id, create_time, update_time)
+        VALUES (#{name}, #{gender}, #{company}, #{position}, #{email}, #{phone}, #{address}, #{remark}, #{userId}, NOW(), NOW())
+    </insert>
+
+    <update id="update" parameterType="com.dsj.model.po.Card">
+        UPDATE tb_card
+        SET name = #{name},
+            gender = #{gender},
+            company = #{company},
+            position = #{position},
+            email = #{email},
+            phone = #{phone},
+            address = #{address},
+            remark = #{remark},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM tb_card WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT id, name, gender, company, position, email, phone, address, remark, user_id, create_time, update_time
+        FROM tb_card
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT id, name, gender, company, position, email, phone, address, remark, user_id, create_time, update_time
+        FROM tb_card
+        WHERE user_id = #{userId}
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectByUserIdWithPage" resultMap="BaseResultMap">
+        SELECT id, name, gender, company, position, email, phone, address, remark, user_id, create_time, update_time
+        FROM tb_card
+        WHERE user_id = #{userId}
+        <if test="sortField != null and sortField != ''">
+            ORDER BY ${sortField} ${sortOrder}
+        </if>
+        <if test="sortField == null or sortField == ''">
+            ORDER BY id ASC
+        </if>
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countByUserId" resultType="int">
+        SELECT COUNT(*) FROM tb_card WHERE user_id = #{userId}
+    </select>
+
+</mapper>

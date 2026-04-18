@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(mkdir -p com/dsj)",
+      "Bash(mv com/dsj/* com/dsj/)",
+      "Bash(rmdir com/dsj)"
+    ]
+  }
+}

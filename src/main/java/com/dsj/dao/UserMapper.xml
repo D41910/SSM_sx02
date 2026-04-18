@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dsj.dao.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.dsj.model.po.MyUser">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="email" property="email"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="login_fail_count" property="loginFailCount"/>
+        <result column="lock_time" property="lockTime"/>
+    </resultMap>
+
+    <select id="selectByUsername" resultMap="BaseResultMap">
+        SELECT id, username, password, email, create_time, update_time, login_fail_count, lock_time
+        FROM tb_user
+        WHERE username = #{username}
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT id, username, password, email, create_time, update_time, login_fail_count, lock_time
+        FROM tb_user
+        WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.dsj.model.po.MyUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO tb_user (username, password, email, create_time, update_time, login_fail_count, lock_time)
+        VALUES (#{username}, #{password}, #{email}, NOW(), NOW(), 0, NULL)
+    </insert>
+
+    <update id="updatePassword">
+        UPDATE tb_user SET password = #{password}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateLoginFailCount">
+        UPDATE tb_user SET login_fail_count = #{count}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateLockTime">
+        UPDATE tb_user SET lock_time = #{lockTime}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="resetLoginFailCount">
+        UPDATE tb_user SET login_fail_count = 0, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>
