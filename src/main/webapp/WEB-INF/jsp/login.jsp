@@ -41,17 +41,6 @@
             border-radius: 4px;
             box-sizing: border-box;
         }
-        .code-group {
-            display: flex;
-            gap: 10px;
-        }
-        .code-group input {
-            flex: 1;
-        }
-        .code-group img {
-            cursor: pointer;
-            border-radius: 4px;
-        }
         .btn {
             width: 100%;
             padding: 12px;
@@ -96,13 +85,6 @@
             <label for="password">密码</label>
             <input type="password" id="password" name="password" required>
         </div>
-        <div class="form-group">
-            <label for="validateCode">验证码</label>
-            <div class="code-group">
-                <input type="text" id="validateCode" name="validateCode" required>
-                <img src="${pageContext.request.contextPath}/validateCode" id="codeImg" onclick="refreshCode()">
-            </div>
-        </div>
         <button type="button" class="btn" onclick="doLogin()">登录</button>
         <div class="links">
             <a href="${pageContext.request.contextPath}/user/toRegister">没有账号？立即注册</a>
@@ -111,17 +93,12 @@
 </div>
 
 <script>
-    function refreshCode() {
-        document.getElementById('codeImg').src = '${pageContext.request.contextPath}/validateCode?t=' + new Date().getTime();
-    }
-
     function doLogin() {
         var username = document.getElementById('username').value;
         var password = document.getElementById('password').value;
-        var validateCode = document.getElementById('validateCode').value;
 
-        if (!username || !password || !validateCode) {
-            document.getElementById('msg').innerHTML = '请填写完整信息';
+        if (!username || !password) {
+            document.getElementById('msg').innerHTML = '请填写用户名和密码';
             return;
         }
 
@@ -137,12 +114,11 @@
                     } else {
                         var msg = result.replace('fail:', '');
                         document.getElementById('msg').innerHTML = msg;
-                        refreshCode();
                     }
                 }
             }
         };
-        xhr.send('username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password) + '&validateCode=' + encodeURIComponent(validateCode));
+        xhr.send('username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password));
     }
 </script>
 </body>

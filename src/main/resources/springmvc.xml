@@ -42,7 +42,6 @@
             <mvc:exclude-mapping path="/user/toRegister"/>
             <mvc:exclude-mapping path="/user/register"/>
             <mvc:exclude-mapping path="/user/login"/>
-            <mvc:exclude-mapping path="/validateCode"/>
             <bean class="com.dsj.interceptor.LoginInterceptor"/>
         </mvc:interceptor>
     </mvc:interceptors>

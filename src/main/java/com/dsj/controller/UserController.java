@@ -59,14 +59,7 @@ public class UserController {
     @ResponseBody
     public String login(@RequestParam("username") String username,
                         @RequestParam("password") String password,
-                        @RequestParam("validateCode") String validateCode,
                         HttpSession session) {
-        // Verify validate code
-        String sessionValidateCode = (String) session.getAttribute("validateCode");
-        if (sessionValidateCode == null || !sessionValidateCode.equalsIgnoreCase(validateCode)) {
-            return "fail:验证码错误";
-        }
-
         // Check if account is locked
         MyUser user = userService.findByUsername(username);
         if (user != null && userService.isAccountLocked(user)) {
