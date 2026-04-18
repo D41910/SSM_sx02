@@ -3,126 +3,188 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>修改名片</title>
+    <title>修改名片 - 名片管理系统</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f5f5f5;
-            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f7fa;
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header h2 {
+            font-size: 22px;
+            font-weight: 600;
         }
         .container {
             max-width: 600px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 40px auto;
+            padding: 0 20px;
         }
-        h2 {
-            color: #333;
-            margin-bottom: 25px;
+        .form-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .form-title {
             text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 24px;
+            font-weight: 600;
         }
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
-        label {
+        .form-group label {
             display: block;
-            margin-bottom: 5px;
-            color: #666;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
         }
-        input[type="text"], select, textarea {
+        .form-group label span {
+            color: #e74c3c;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
         }
-        textarea {
-            height: 80px;
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .form-group textarea {
+            height: 100px;
             resize: vertical;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
         }
         .btn-group {
             display: flex;
-            gap: 10px;
-            margin-top: 25px;
+            gap: 15px;
+            margin-top: 30px;
         }
         .btn {
             flex: 1;
-            padding: 12px;
+            padding: 14px;
             border: none;
-            border-radius: 4px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
             cursor: pointer;
-            font-size: 16px;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
         }
-        .btn-submit {
-            background-color: #4CAF50;
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
         }
-        .btn-submit:hover {
-            background-color: #45a049;
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
         }
-        .btn-cancel {
-            background-color: #888;
-            color: white;
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
         }
-        .btn-cancel:hover {
-            background-color: #666;
+        .btn-secondary:hover {
+            background: #e0e0e0;
         }
         .msg {
-            color: red;
+            color: #e74c3c;
             text-align: center;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #fdf2f2;
+            border-radius: 8px;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
-<div class="container">
+<div class="header">
     <h2>修改名片</h2>
-    <div class="msg" id="msg"></div>
-    <form id="cardForm">
-        <input type="hidden" id="id" name="id" value="${card.id}">
-        <div class="form-group">
-            <label for="name">姓名 *</label>
-            <input type="text" id="name" name="name" required value="${card.name}">
-        </div>
-        <div class="form-group">
-            <label for="gender">性别</label>
-            <select id="gender" name="gender">
-                <option value="">请选择</option>
-                <option value="男" ${card.gender == '男' ? 'selected' : ''}>男</option>
-                <option value="女" ${card.gender == '女' ? 'selected' : ''}>女</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label for="company">单位</label>
-            <input type="text" id="company" name="company" value="${card.company}">
-        </div>
-        <div class="form-group">
-            <label for="position">职位</label>
-            <input type="text" id="position" name="position" value="${card.position}">
-        </div>
-        <div class="form-group">
-            <label for="email">邮箱</label>
-            <input type="text" id="email" name="email" value="${card.email}">
-        </div>
-        <div class="form-group">
-            <label for="phone">电话</label>
-            <input type="text" id="phone" name="phone" value="${card.phone}">
-        </div>
-        <div class="form-group">
-            <label for="address">地址</label>
-            <input type="text" id="address" name="address" value="${card.address}">
-        </div>
-        <div class="form-group">
-            <label for="remark">备注</label>
-            <textarea id="remark" name="remark">${card.remark}</textarea>
-        </div>
-        <div class="btn-group">
-            <button type="button" class="btn btn-submit" onclick="doSubmit()">提交</button>
-            <button type="button" class="btn btn-cancel" onclick="goBack()">取消</button>
-        </div>
-    </form>
+</div>
+
+<div class="container">
+    <div class="form-card">
+        <h3 class="form-title">编辑名片信息</h3>
+        <div class="msg" id="msg"></div>
+        <form id="cardForm">
+            <input type="hidden" id="id" name="id" value="${card.id}">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">姓名 <span>*</span></label>
+                    <input type="text" id="name" name="name" value="${card.name}" required>
+                </div>
+                <div class="form-group">
+                    <label for="gender">性别</label>
+                    <select id="gender" name="gender">
+                        <option value="">请选择</option>
+                        <option value="男" ${card.gender == '男' ? 'selected' : ''}>男</option>
+                        <option value="女" ${card.gender == '女' ? 'selected' : ''}>女</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="company">单位</label>
+                    <input type="text" id="company" name="company" value="${card.company}">
+                </div>
+                <div class="form-group">
+                    <label for="position">职位</label>
+                    <input type="text" id="position" name="position" value="${card.position}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="text" id="email" name="email" value="${card.email}">
+                </div>
+                <div class="form-group">
+                    <label for="phone">电话</label>
+                    <input type="text" id="phone" name="phone" value="${card.phone}">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="address">地址</label>
+                <input type="text" id="address" name="address" value="${card.address}">
+            </div>
+            <div class="form-group">
+                <label for="remark">备注</label>
+                <textarea id="remark" name="remark">${card.remark}</textarea>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" onclick="doSubmit()">提 交</button>
+                <button type="button" class="btn btn-secondary" onclick="goBack()">取 消</button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <script>

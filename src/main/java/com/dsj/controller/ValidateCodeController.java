@@ -10,7 +10,9 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.util.Random;
 
 @Controller
@@ -25,6 +27,11 @@ public class ValidateCodeController {
     public void generateValidateCode(HttpServletRequest request, HttpServletResponse response) throws IOException {
         HttpSession session = request.getSession();
 
+        // Generate random code first
+        String validateCode = generateRandomCode();
+        session.setAttribute(VALIDATE_CODE_KEY, validateCode);
+
+        // Create image
         BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
         Graphics2D g = image.createGraphics();
 
@@ -35,10 +42,6 @@ public class ValidateCodeController {
         // Set font
         g.setFont(new Font("Arial", Font.BOLD, 24));
 
-        // Generate random code
-        String validateCode = generateRandomCode();
-        session.setAttribute(VALIDATE_CODE_KEY, validateCode);
-
         // Draw code
         Random random = new Random();
         for (int i = 0; i < CODE_LENGTH; i++) {
@@ -47,11 +50,11 @@ public class ValidateCodeController {
             int blue = random.nextInt(255);
             g.setColor(new Color(red, green, blue));
             int x = 20 + i * 25;
-            int y = 20 + random.nextInt(10);
+            int y = 25 + random.nextInt(10);
             g.drawString(String.valueOf(validateCode.charAt(i)), x, y);
         }
 
-        // Add干扰线
+        // Add interference lines
         for (int i = 0; i < 5; i++) {
             int red = random.nextInt(255);
             int green = random.nextInt(255);
@@ -66,13 +69,37 @@ public class ValidateCodeController {
 
         g.dispose();
 
+        // Set response headers
         response.setContentType("image/jpeg");
         response.setDateHeader("Expires", 0);
         response.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
-        response.setHeader("Cache-Control", "post-check=0, pre-check=0");
+        response.addHeader("Cache-Control", "post-check=0, pre-check=0");
         response.setHeader("Pragma", "no-cache");
 
-        javax.imageio.ImageIO.write(image, "JPEG", response.getOutputStream());
+        // Write image to byte array first, then to output stream
+        // This avoids ImageIO cache file issues on some systems
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try {
+            javax.imageio.ImageIO.write(image, "jpg", baos);
+            byte[] imageBytes = baos.toByteArray();
+            OutputStream os = response.getOutputStream();
+            os.write(imageBytes);
+            os.flush();
+        } catch (IOException e) {
+            // If ImageIO fails, try with PNG
+            try {
+                baos.reset();
+                javax.imageio.ImageIO.write(image, "png", baos);
+                byte[] imageBytes = baos.toByteArray();
+                response.setContentType("image/png");
+                OutputStream os = response.getOutputStream();
+                os.write(imageBytes);
+                os.flush();
+            } catch (IOException e2) {
+                response.setContentType("text/plain");
+                response.getWriter().write("error: " + e2.getMessage());
+            }
+        }
     }
 
     private String generateRandomCode() {
@@ -85,3 +112,4 @@ public class ValidateCodeController {
         return code.toString();
     }
 }
+//2350300207 董思俊
